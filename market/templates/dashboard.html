@@ -121,5 +121,32 @@
                 </div>
             {% endfor %}
         </div>
+
+        <!-- Floating Reminder Box -->
+        {% if floating_reminders %}
+            <div class="floating-reminder-stack">
+
+            {% for r in floating_reminders %}
+                <div class="floating-reminder-card">
+
+                    <div class="floating-reminder-header">
+                        <i class="fa-solid fa-bell"></i>
+                        <h3>Deadline Reminder</h3>
+
+                        <button onClick="this.closest('.floating-reminder-card').remove()">
+                            &times;
+                        </button>
+                    </div>
+
+                    <h4>{{ r[1] }} - {{ r[2] }}</h4>
+                    <p>Deadline: {{ r[4] }}</p>
+                    
+                    <p class="days-left">
+                        {{ (r[4] - today).days  }} days remaining
+                    </p>
+                </div>
+            {% endfor %}
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

@@ -1081,3 +1081,95 @@ td:last-child{
         margin-bottom:10px;
     }
 }
+
+/* Floating Reminder */
+.floating-reminder-stack {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 320px;
+    max-height: 70vh;
+    overflow-y: auto;
+
+    display:flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+}
+
+.floating-reminder-card {
+    background: linear-gradient(
+        135deg,
+        #FFF5E8,
+        #F0DDC0
+    );
+
+    color: #49332B;
+    padding: 16px;
+    border-radius: 13px;
+
+    border-left: 5px solid #E45445;
+    box-sizing: border-box;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.floating-reminder-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.3);
+}
+
+.floating-reminder-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.floating-reminder-header i {
+    color: #E45445;
+    font-size: 20px;
+}
+
+.floating-reminder-header h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #593D32;
+}
+
+.floating-reminder-header button {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #987B6D;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.floating-reminder-card h4 {
+    margin-bottom: 5px 0 8px;
+    color: #49332B;
+    font-size: 15px;
+}
+
+.floating-reminder-card p {
+    font-size: 13px;
+    margin: 5px 0;
+    color: #80685A;
+}
+
+.floating-reminder-card .days-left {
+    color: #D94B3D;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .floating-reminder-stack {
+        width: auto;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+    }
+}

@@ -145,3 +145,20 @@ def get_upcoming_deadlines(user_id):
 
     updated_reminders = [app + ((app[4]-today).days,) for app in reminders]
     return updated_reminders
+
+# Floating dashboard reminders (5 days before deadline)
+def get_floating_reminders(user_id):
+
+    query = """
+    SELECT * FROM applications
+    WHERE user_id = %s
+    AND deadline BETWEEN CURDATE()
+    AND DATE_ADD(CURDATE(), INTERVAL 5 DAY)
+    AND status IN ('applied', 'interview_scheduled')
+    ORDER BY deadline ASC
+    """
+
+    cursor.execute(query, (user_id,))
+    reminders = cursor.fetchall()
+
+    return reminders

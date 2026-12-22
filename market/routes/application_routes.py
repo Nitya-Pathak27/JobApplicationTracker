@@ -1,9 +1,10 @@
 from __init__ import app
 from utils import login_required
 from database.application_queries import (
-    fetch_user_applications, get_dashboard_stats, add_new_application, delete_user_application, fetch_single_application, update_user_application, get_upcoming_deadlines
+    fetch_user_applications, get_dashboard_stats, add_new_application, delete_user_application, fetch_single_application, update_user_application, get_upcoming_deadlines, get_floating_reminders
 )
 from flask import render_template, flash, session, request, redirect, url_for
+from datetime import date
 
 # home route
 @app.route('/')
@@ -35,8 +36,9 @@ def dashboard_page():
         "rejected" : stats['rejected']
     }
     reminders = get_upcoming_deadlines(session['user_id'])
+    floating_reminders = get_floating_reminders(user_id)
     
-    return render_template("dashboard.html", user=user, applications=applications, reminders=reminders)
+    return render_template("dashboard.html", user=user, applications=applications, reminders=reminders, floating_reminders=floating_reminders, today=date.today())
 
 # add application route
 @app.route('/add-application', methods = ['GET', 'POST'])
