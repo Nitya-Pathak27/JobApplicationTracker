@@ -109,6 +109,12 @@ def fetch_single_application(application_id, user_id):
 def update_user_application(company, position, date, deadline, status, job_link, application_id, user_id):
     update_query = """
         UPDATE applications SET
+
+        deadline_email_sent = IF(
+            deadline <=> %s,
+            deadline_email_sent,
+            FALSE
+        ),
         company = %s,
         position = %s,
         date = %s,
@@ -119,6 +125,7 @@ def update_user_application(company, position, date, deadline, status, job_link,
         """
 
     update_values = (
+            deadline,
             company,
             position,
             date,
@@ -162,3 +169,22 @@ def get_floating_reminders(user_id):
     reminders = cursor.fetchall()
 
     return reminders
+
+# Fetch applications whose deadlines are 2 days away
+def get_applications_for_email_reminder():
+    query = """
+    SELECT 
+        applications.id,
+        applications.company,
+        applications.position,
+        applications.deadline,
+        users.email
+    FROM applications
+    JOIN users ON applications.user_id = users.id
+    WHERE applications.deadline = DATE_ADD(CURDATE(), INTERVAL 2 DAY)
+    AND applications.status IN ('applied', 'interview_scheduled')
+    AND applications.deadline_email_sent = FALSE
+    """
+
+    cursor.execute(query)
+    return cursor.fetchall()
