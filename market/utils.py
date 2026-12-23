@@ -51,7 +51,7 @@ def verify_reset_token(token):
     except:
         return None
 
-# Send Eamil for deadline reminder 
+# Send Email for deadline reminder 
 def send_deadline_reminder_email(company, position, deadline, user_email):
     message = Message(
         subject=f"Reminder: Your {company} application deadline is approaching!",
@@ -62,7 +62,7 @@ def send_deadline_reminder_email(company, position, deadline, user_email):
     message.body = f"""
 Hello,
 
-This is a friendly reminder fromo your Job Application Tracker!
+This is a friendly reminder from your Job Application Tracker!
 
 Your application deadline is approaching.
 
@@ -72,7 +72,7 @@ Deadline: {deadline}
 
 You have only 2 days remaining.
 
-Make sure you complete au necessary follow-up begore the deadline.
+Make sure you complete any necessary follow-up before the deadline.
 
 Best regards,
 Job Application Tracker
